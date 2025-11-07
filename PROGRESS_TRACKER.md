@@ -1,0 +1,369 @@
+# Progress Tracker - Quick Reference
+
+**Last Updated:** November 7, 2025
+**Current Sprint:** Not Started
+**Next Milestone:** M1 - Demo-able MVP (Week 3)
+
+---
+
+## Quick Status Overview
+
+| Phase | Status | Progress | ETA | Blocker |
+|-------|--------|----------|-----|---------|
+| Phase 0: Pre-Dev | 🔴 Not Started | 0/12 (0%) | - | None |
+| Phase 1: Auth | 🔴 Not Started | 0/18 (0%) | - | Waiting Phase 0 |
+| Phase 2: Programs | 🔴 Not Started | 0/22 (0%) | - | Waiting Phase 1 |
+| Phase 3: Journey | 🔴 Not Started | 0/20 (0%) | - | Waiting Phase 2 |
+| Phase 4: Scholarships | 🔴 Not Started | 0/16 (0%) | - | Waiting Phase 3 |
+| Phase 5: Enhanced | 🔴 Not Started | 0/24 (0%) | - | Waiting Phase 4 |
+| Phase 6: Production | 🔴 Not Started | 0/18 (0%) | - | Waiting Phase 5 |
+| Phase 7: Scale | 🔴 Not Started | 0/20 (0%) | - | Waiting Phase 6 |
+
+**Overall: 0/150 tasks (0%)**
+
+---
+
+## Current Week Focus
+
+### Week of: [Date]
+
+**Goal:** [What you plan to achieve this week]
+
+**Tasks In Progress:**
+- [ ] Task ID: [Description]
+- [ ] Task ID: [Description]
+
+**Completed This Week:**
+- ✅ Task ID: [Description] - [Date]
+
+**Blocked:**
+- ⏸️ Task ID: [Reason]
+
+**Notes:**
+- [Any important notes or learnings]
+
+---
+
+## Daily Standup Format
+
+### [Date]
+
+**Yesterday:**
+- Completed: [Task IDs]
+- Progress: [Brief description]
+
+**Today:**
+- Planning to work on: [Task IDs]
+- Expected completion: [Task IDs]
+
+**Blockers:**
+- [Any blockers or questions]
+
+---
+
+## Phase 0 Checklist (Pre-Development)
+
+**Status:** 🔴 Not Started | **Progress:** 0/12
+
+### Critical Path
+- [ ] 0.1.1 Create GitHub repository
+- [ ] 0.2.2 Create docker-compose.yml
+- [ ] 0.2.3 Set up environment variables
+
+### Documentation
+- [ ] 0.3.1 API Authentication docs
+- [ ] 0.3.2 Caching Strategy docs
+- [ ] 0.3.3 Error Handling docs
+- [ ] 0.3.4 Testing Strategy docs
+- [ ] 0.3.5 Development Workflow docs
+
+### Environment
+- [ ] 0.2.1 Install Docker Desktop
+- [ ] 0.1.2 Set up folder structure
+- [ ] 0.1.3 Initialize Git
+
+### CI/CD
+- [ ] 0.4.1 GitHub Actions setup
+
+**Phase 0 Complete?** ❌ (Complete when all 12 tasks done)
+
+---
+
+## Phase 1 Checklist (Auth & Foundation)
+
+**Status:** 🔴 Not Started | **Progress:** 0/18
+
+### Frontend Setup (5 tasks)
+- [ ] 1.1.1 Initialize Next.js
+- [ ] 1.1.2 Install dependencies
+- [ ] 1.1.3 Configure Tailwind
+- [ ] 1.1.4 Create folder structure
+- [ ] 1.5.2 Build login page
+
+### Backend Setup (4 tasks)
+- [ ] 1.2.1 Initialize NestJS
+- [ ] 1.2.2 Install dependencies
+- [ ] 1.2.3 Initialize Prisma
+- [ ] 1.4.1 Create AuthModule
+
+### Database (3 tasks)
+- [ ] 1.3.1 Define User model
+- [ ] 1.3.2 Define UserProfile model
+- [ ] 1.3.3 Run migration
+
+### Authentication (6 tasks)
+- [ ] 1.4.2 POST /auth/register
+- [ ] 1.4.3 POST /auth/login
+- [ ] 1.4.4 POST /auth/refresh
+- [ ] 1.4.5 JWT Guard
+- [ ] 1.5.1 Auth store
+- [ ] 1.5.3 Register page
+
+**Phase 1 Complete?** ❌
+
+---
+
+## Phase 2 Checklist (Program Discovery)
+
+**Status:** 🔴 Not Started | **Progress:** 0/22
+
+### Database (4 tasks)
+- [ ] 2.1.1 Country/University/Program models
+- [ ] 2.1.2 ProgramCost/Intake/Deadline models
+- [ ] 2.1.3 Requirement/Feature models
+- [ ] 2.1.4 Run migration
+
+### Data Seeding (5 tasks)
+- [ ] 2.2.1 Seed Countries
+- [ ] 2.2.2 Seed Universities
+- [ ] 2.2.3 Seed Programs
+- [ ] 2.2.4 Seed Intakes
+- [ ] 2.2.5 Run seed script
+
+### Backend API (5 tasks)
+- [ ] 2.3.1 ProgramsModule
+- [ ] 2.3.2 GET /programs
+- [ ] 2.3.3 GET /programs/:id
+- [ ] 2.3.4 GET /universities
+- [ ] 2.3.5 GET /universities/:id
+
+### Frontend (4 tasks)
+- [ ] 2.4.1 ProgramCard component
+- [ ] 2.4.2 Programs listing page
+- [ ] 2.4.3 ProgramFilters component
+- [ ] 2.4.5 Program detail page
+
+### Search (4 tasks)
+- [ ] 2.5.1 Setup Meilisearch
+- [ ] 2.5.2 Indexing script
+- [ ] 2.5.3 Search API
+- [ ] 2.5.4 Search bar
+
+**Phase 2 Complete?** ❌
+
+---
+
+## Phase 3 Checklist (Journey Management)
+
+**Status:** 🔴 Not Started | **Progress:** 0/20
+
+### Profile (6 tasks)
+- [ ] 3.1.1 Extend schema
+- [ ] 3.1.2 POST /me/academics
+- [ ] 3.1.3 POST /me/tests
+- [ ] 3.1.4 Profile completion calculator
+- [ ] 3.1.5 ProfileWizard component
+- [ ] 3.1.6 Profile page
+
+### Dashboard (7 tasks)
+- [ ] 3.2.1 JourneyTask model
+- [ ] 3.2.2 GET /me/timeline
+- [ ] 3.2.3 POST /me/tasks
+- [ ] 3.2.4 PATCH /me/tasks/:id
+- [ ] 3.2.5 Dashboard page
+- [ ] 3.2.6 TimelineView component
+- [ ] 3.2.7 TaskCard component
+
+### Automation (2 tasks)
+- [ ] 3.3.1 Timeline generation service
+- [ ] 3.3.2 Calculate task due dates
+
+### Notifications (5 tasks)
+- [ ] 3.4.1 TaskReminder model
+- [ ] 3.4.2 Reminder generation service
+- [ ] 3.4.3 Email service setup
+- [ ] 3.4.4 Reminder cron job
+- [ ] 3.4.5 Email template
+
+**Phase 3 Complete?** ❌
+
+---
+
+## Phase 4 Checklist (Scholarships)
+
+**Status:** 🔴 Not Started | **Progress:** 0/16
+
+### Database (2 tasks)
+- [ ] 4.1.1 Scholarship/Eligibility models
+- [ ] 4.1.2 SavedScholarship model
+
+### Data (2 tasks)
+- [ ] 4.2.1 Research scholarships
+- [ ] 4.2.2 Seed scholarships
+
+### Backend (6 tasks)
+- [ ] 4.3.1 GET /scholarships
+- [ ] 4.3.2 GET /scholarships/:id
+- [ ] 4.3.3 POST /check-eligibility
+- [ ] 4.3.4 POST /me/saved-scholarships
+- [ ] 4.3.5 GET /me/saved-scholarships
+- [ ] 4.3.6 GET /programs/:id/scholarships
+
+### Frontend (6 tasks)
+- [ ] 4.4.1 ScholarshipCard
+- [ ] 4.4.2 Scholarships listing
+- [ ] 4.4.3 Scholarship detail page
+- [ ] 4.4.4 EligibilityChecker
+- [ ] 4.4.5 Scholarship tab on program
+- [ ] 4.4.6 My Scholarships dashboard
+
+**Phase 4 Complete?** ❌
+
+---
+
+## Milestone Tracker
+
+### M1: Demo-able MVP ⏳
+**Target:** Week 3
+**Requirements:**
+- ✅ Authentication working
+- ✅ Can browse 100+ programs
+- ✅ Can save programs
+- ✅ Basic profile
+
+**Status:** 🔴 Not Started
+
+---
+
+### M2: Beta Launch ⏳
+**Target:** Week 6
+**Requirements:**
+- ✅ All M1 features
+- ✅ Journey management
+- ✅ Scholarship discovery
+- ✅ Email reminders
+
+**Status:** 🔴 Not Started
+
+---
+
+### M3: Production Launch ⏳
+**Target:** Week 10
+**Requirements:**
+- ✅ All M2 features
+- ✅ Enhanced features
+- ✅ Production deployment
+- ✅ Monitoring setup
+
+**Status:** 🔴 Not Started
+
+---
+
+## Burndown Chart (Manual Update)
+
+### Week-by-Week Progress
+
+| Week | Date Range | Tasks Completed | Tasks Remaining | Velocity |
+|------|------------|----------------|-----------------|----------|
+| 1 | - | 0 | 150 | 0 |
+| 2 | - | 0 | 150 | 0 |
+| 3 | - | 0 | 150 | 0 |
+| 4 | - | 0 | 150 | 0 |
+| 5 | - | 0 | 150 | 0 |
+| 6 | - | 0 | 150 | 0 |
+| 7 | - | 0 | 150 | 0 |
+| 8 | - | 0 | 150 | 0 |
+
+**Average Velocity:** 0 tasks/week
+**Projected Completion:** -
+**Days Until M1:** -
+
+---
+
+## Blocker Tracker
+
+### Active Blockers
+*None currently*
+
+| Task ID | Blocker Description | Raised Date | Owner | Resolution |
+|---------|-------------------|-------------|-------|------------|
+| - | - | - | - | - |
+
+### Resolved Blockers
+*None yet*
+
+---
+
+## Risk Register
+
+| Risk | Probability | Impact | Mitigation | Status |
+|------|------------|--------|------------|--------|
+| Data quality issues | Medium | High | Manual verification process | 🟡 Monitoring |
+| Email deliverability | Low | Medium | Use reputable provider, SPF/DKIM | 🟢 Mitigated |
+| Search performance | Low | Medium | Implement caching | 🟢 Planned |
+| Scope creep | High | High | Strict phase boundaries | 🟡 Active |
+
+---
+
+## Quick Commands Reference
+
+### Development
+```bash
+# Frontend
+cd frontend && npm run dev
+
+# Backend
+cd backend && npm run start:dev
+
+# Database
+docker-compose up -d postgres
+npx prisma studio
+
+# Reset database
+npx prisma migrate reset
+```
+
+### Deployment
+```bash
+# Deploy frontend
+vercel --prod
+
+# Deploy backend
+flyctl deploy
+```
+
+### Testing
+```bash
+# Unit tests
+npm run test
+
+# E2E tests
+npm run test:e2e
+
+# Coverage
+npm run test:cov
+```
+
+---
+
+## Update Instructions
+
+1. **Daily:** Update "Daily Standup" section
+2. **After completing task:** Check off task, update progress %
+3. **Weekly:** Update burndown chart, velocity
+4. **When blocked:** Add to Blocker Tracker
+5. **Phase complete:** Update Phase status to 🟢, unlock next phase
+
+---
+
+**Tip:** Keep this document open in split-screen while coding!
