@@ -1,4 +1,4 @@
-import { Controller, Get, Body, Patch, Param, UseGuards } from '@nestjs/common';
+import { Controller, Get, Body, Patch, Param, UseGuards, ForbiddenException } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -23,7 +23,7 @@ export class UsersController {
   ) {
     // Ensure user can only update their own profile
     if (user.id !== id) {
-      throw new Error('Unauthorized');
+      throw new ForbiddenException('You can only update your own profile');
     }
 
     return this.usersService.update(id, updateUserDto);

@@ -28,13 +28,14 @@ Content-Type: application/json
     "user": {
       "id": "uuid",
       "email": "user@example.com",
-      "emailVerified": false
+      "emailVerified": false,
+      "status": "active",
+      "createdAt": "2025-11-08T21:15:42.476Z",
+      "updatedAt": "2025-11-08T21:15:42.476Z"
     },
-    "tokens": {
-      "accessToken": "eyJhbGciOiJIUzI1NiIs...",
-      "refreshToken": "eyJhbGciOiJIUzI1NiIs...",
-      "expiresIn": 900
-    }
+    "accessToken": "eyJhbGciOiJIUzI1NiIs...",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIs...",
+    "expiresIn": "15m"
   }
 }
 ```
@@ -340,8 +341,9 @@ curl -X GET http://localhost:3001/api/v1/me/profile \
 - Verify token format (should start with `eyJ`)
 - Ensure correct secret is being used
 
-### "User not found"
+### "User not found or inactive"
 - User may have been deleted
+- User account may be deactivated
 - Token may be from old session
 - Clear tokens and re-authenticate
 
@@ -364,7 +366,52 @@ curl -X GET http://localhost:3001/api/v1/me/profile \
 - [ ] SQL injection prevention (use ORM)
 - [ ] XSS prevention (sanitize inputs)
 
+## Recent Updates (v1.1 - November 8, 2025)
+
+### JWT Authentication Fixes
+
+**Issues Resolved:**
+1. ✅ Fixed circular dependency between AuthModule and UsersModule
+2. ✅ Removed debug console logs from JwtStrategy
+3. ✅ Improved error handling with proper NestJS exceptions
+4. ✅ Added clearer error messages for authentication failures
+
+**Changes Made:**
+
+- **`users.module.ts`**: Added `forwardRef` to prevent circular dependencies
+- **`jwt.strategy.ts`**: Cleaned up validation logic and error messages
+- **`users.controller.ts`**: Replaced generic `Error` with `ForbiddenException` for proper HTTP status codes
+
+**Testing Status:**
+- ✅ Registration endpoint working
+- ✅ Login endpoint working
+- ✅ Protected routes (JWT validation) working
+- ✅ Refresh token endpoint working
+- ✅ Unauthorized access properly returns 401
+- ✅ Forbidden access properly returns 403
+
+**Example Protected Endpoint:**
+```http
+GET /api/v1/users/me
+Authorization: Bearer {accessToken}
+```
+
+**Response:**
+```json
+{
+  "id": "user-uuid",
+  "email": "user@example.com",
+  "emailVerified": false,
+  "phoneVerified": false,
+  "status": "active",
+  "createdAt": "2025-11-08T21:03:17.978Z",
+  "updatedAt": "2025-11-08T21:03:17.978Z",
+  "lastLoginAt": "2025-11-08T21:03:17.978Z",
+  "profile": null
+}
+```
+
 ---
 
-**Last Updated:** November 7, 2025
-**Version:** 1.0
+**Last Updated:** November 8, 2025
+**Version:** 1.1
