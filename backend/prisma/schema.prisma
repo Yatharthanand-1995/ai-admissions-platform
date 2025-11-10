@@ -16,21 +16,22 @@ datasource db {
 // ============================================
 
 model User {
-  id              String    @id @default(uuid())
-  email           String    @unique
-  phone           String?
-  passwordHash    String    @map("password_hash")
-  emailVerified   Boolean   @default(false) @map("email_verified")
-  phoneVerified   Boolean   @default(false) @map("phone_verified")
-  status          String    @default("active") // active, disabled, deleted
-  createdAt       DateTime  @default(now()) @map("created_at")
-  updatedAt       DateTime  @updatedAt @map("updated_at")
-  lastLoginAt     DateTime? @map("last_login_at")
+  id                 String    @id @default(uuid())
+  email              String    @unique
+  phone              String?
+  passwordHash       String    @map("password_hash")
+  emailVerified      Boolean   @default(false) @map("email_verified")
+  phoneVerified      Boolean   @default(false) @map("phone_verified")
+  status             String    @default("active") // active, disabled, deleted
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+  lastLoginAt        DateTime? @map("last_login_at")
 
   // Relations
-  profile         UserProfile?
-  savedPrograms   SavedProgram[]
-  journeyTasks    JourneyTask[]
+  profile            UserProfile?
+  savedPrograms      SavedProgram[]
+  savedScholarships  SavedScholarship[]
+  journeyTasks       JourneyTask[]
 
   @@map("users")
 }
@@ -129,8 +130,9 @@ model University {
   updatedAt       DateTime @updatedAt @map("updated_at")
 
   // Relations
-  country  Country   @relation(fields: [countryId], references: [id], onDelete: Cascade)
-  programs Program[]
+  country      Country       @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  programs     Program[]
+  scholarships Scholarship[]
 
   @@map("universities")
 }
@@ -311,5 +313,98 @@ model JourneyTask {
   @@index([status])
   @@index([dueDate])
   @@map("journey_tasks")
+}
+
+// ============================================
+// SCHOLARSHIPS (PHASE 4)
+// ============================================
+
+model Scholarship {
+  id                  String   @id @default(uuid())
+  name                String
+  description         String   @db.Text
+  amount              Decimal  @db.Decimal(10, 2)
+  amountCurrency      String   @map("amount_currency") // USD, GBP, EUR
+  amountType          String   @map("amount_type") // full, partial, fixed
+  type                String   // merit, need-based, athletic, diversity, country-specific
+  provider            String   // university, government, private
+
+  // Scope
+  universityId        String?  @map("university_id") // Null if applies to multiple universities
+  programId           String?  @map("program_id") // Null if applies to entire university
+  countryId           String?  @map("country_id") // Null if not country-specific
+
+  // Application
+  applicationDeadline DateTime? @map("application_deadline")
+  applicationUrl      String?  @map("application_url")
+  applicationProcess  String?  @map("application_process") @db.Text
+  documentsRequired   String[] @map("documents_required")
+
+  // Additional Info
+  numberOfAwards      Int?     @map("number_of_awards")
+  renewable           Boolean  @default(false)
+  renewalCriteria     String?  @map("renewal_criteria") @db.Text
+  contactEmail        String?  @map("contact_email")
+  notes               String?  @db.Text
+
+  // Visibility
+  isActive            Boolean  @default(true) @map("is_active")
+  isFeatured          Boolean  @default(false) @map("is_featured")
+  viewCount           Int      @default(0) @map("view_count")
+
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  university          University? @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  eligibilityCriteria ScholarshipEligibility[]
+  savedBy             SavedScholarship[]
+
+  @@index([universityId])
+  @@index([programId])
+  @@index([type])
+  @@index([provider])
+  @@map("scholarships")
+}
+
+model ScholarshipEligibility {
+  id              String   @id @default(uuid())
+  scholarshipId   String   @map("scholarship_id")
+  criteriaType    String   @map("criteria_type") // gpa, test_score, nationality, field, income, gender
+  criteriaName    String   @map("criteria_name") // GPA, IELTS, Citizenship, etc.
+  criteriaValue   String?  @map("criteria_value") // Minimum/maximum or specific value
+  operator        String   // >=, <=, =, IN, NOT_IN
+  isRequired      Boolean  @default(true) @map("is_required")
+  description     String?  @db.Text
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  scholarship Scholarship @relation(fields: [scholarshipId], references: [id], onDelete: Cascade)
+
+  @@index([scholarshipId])
+  @@map("scholarship_eligibility")
+}
+
+model SavedScholarship {
+  id              String    @id @default(uuid())
+  userId          String    @map("user_id")
+  scholarshipId   String    @map("scholarship_id")
+  notes           String?   @db.Text
+  status          String    @default("interested") // interested, applied, awarded, rejected
+  appliedAt       DateTime? @map("applied_at")
+  awardedAt       DateTime? @map("awarded_at")
+  awardAmount     Decimal?  @map("award_amount") @db.Decimal(10, 2)
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  // Relations
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scholarship Scholarship @relation(fields: [scholarshipId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, scholarshipId])
+  @@index([userId])
+  @@index([scholarshipId])
+  @@map("saved_scholarships")
 }
 

@@ -1,4 +1,6 @@
 import { PrismaClient } from '@prisma/client';
+import { seedPrograms } from './seed-programs';
+import { seedScholarships } from './seed-scholarships';
 
 const prisma = new PrismaClient();
 
@@ -7,6 +9,17 @@ async function main() {
 
   // Clear existing data in correct order
   console.log('🗑️  Clearing existing data...');
+
+  // Phase 4: Clear scholarships
+  await prisma.savedScholarship.deleteMany();
+  await prisma.scholarshipEligibility.deleteMany();
+  await prisma.scholarship.deleteMany();
+
+  // Phase 3: Clear journey data
+  await prisma.journeyTask.deleteMany();
+  await prisma.savedProgram.deleteMany();
+
+  // Phase 2: Clear programs
   await prisma.programFeature.deleteMany();
   await prisma.programRequirement.deleteMany();
   await prisma.programDeadline.deleteMany();
@@ -544,7 +557,16 @@ async function main() {
 
   console.log(`✅ Created ${universities.length} universities`);
 
-  // Continue in next part...
+  // ============================================
+  // SEED PROGRAMS (PHASE 2)
+  // ============================================
+  await seedPrograms();
+
+  // ============================================
+  // SEED SCHOLARSHIPS (PHASE 4)
+  // ============================================
+  await seedScholarships();
+
   console.log('✅ Seed completed!');
 }
 

@@ -5,6 +5,7 @@ import { UsersModule } from './modules/users/users.module';
 import { ProgramsModule } from './modules/programs/programs.module';
 import { ProfileModule } from './modules/profile/profile.module';
 import { JourneyModule } from './modules/journey/journey.module';
+import { ScholarshipsModule } from './modules/scholarships/scholarships.module';
 import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
@@ -19,6 +20,7 @@ import { PrismaModule } from './prisma/prisma.module';
     ProgramsModule,
     ProfileModule,
     JourneyModule,
+    ScholarshipsModule,
   ],
 })
 export class AppModule {}
