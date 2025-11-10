@@ -3,6 +3,8 @@ import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { ProgramsModule } from './modules/programs/programs.module';
+import { ProfileModule } from './modules/profile/profile.module';
+import { JourneyModule } from './modules/journey/journey.module';
 import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
@@ -15,6 +17,8 @@ import { PrismaModule } from './prisma/prisma.module';
     AuthModule,
     UsersModule,
     ProgramsModule,
+    ProfileModule,
+    JourneyModule,
   ],
 })
 export class AppModule {}

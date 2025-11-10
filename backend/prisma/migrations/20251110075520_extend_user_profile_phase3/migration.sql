@@ -1,0 +1,18 @@
+-- AlterTable
+ALTER TABLE "user_profiles" ADD COLUMN     "act_score" INTEGER,
+ADD COLUMN     "current_job_title" TEXT,
+ADD COLUMN     "duolingo_score" INTEGER,
+ADD COLUMN     "field_of_study" TEXT,
+ADD COLUMN     "gmat_score" INTEGER,
+ADD COLUMN     "gpa" DECIMAL(4,2),
+ADD COLUMN     "gpa_scale" DECIMAL(4,2),
+ADD COLUMN     "graduation_year" INTEGER,
+ADD COLUMN     "gre_score" INTEGER,
+ADD COLUMN     "has_work_experience" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN     "highest_education" TEXT,
+ADD COLUMN     "ielts_score" DECIMAL(3,1),
+ADD COLUMN     "industry_experience" TEXT,
+ADD COLUMN     "institution_name" TEXT,
+ADD COLUMN     "sat_score" INTEGER,
+ADD COLUMN     "toefl_score" INTEGER,
+ADD COLUMN     "years_of_experience" DECIMAL(4,1);

@@ -29,6 +29,8 @@ model User {
 
   // Relations
   profile         UserProfile?
+  savedPrograms   SavedProgram[]
+  journeyTasks    JourneyTask[]
 
   @@map("users")
 }
@@ -50,6 +52,30 @@ model UserProfile {
   budgetCurrency          String?  @map("budget_currency")
   targetIntake            String?  @map("target_intake") // fall_2026, spring_2027
   profileCompletionScore  Int      @default(0) @map("profile_completion_score")
+
+  // Academic Background (Phase 3)
+  highestEducation        String?  @map("highest_education") // high_school, bachelors, masters
+  institutionName         String?  @map("institution_name")
+  graduationYear          Int?     @map("graduation_year")
+  gpa                     Decimal? @db.Decimal(4, 2)
+  gpaScale                Decimal? @map("gpa_scale") @db.Decimal(4, 2) // 4.0, 5.0, 10.0, 100.0
+  fieldOfStudy            String?  @map("field_of_study")
+
+  // Test Scores (Phase 3)
+  ieltsScore              Decimal? @map("ielts_score") @db.Decimal(3, 1)
+  toeflScore              Int?     @map("toefl_score")
+  duolingoScore           Int?     @map("duolingo_score")
+  greScore                Int?     @map("gre_score")
+  gmatScore               Int?     @map("gmat_score")
+  satScore                Int?     @map("sat_score")
+  actScore                Int?     @map("act_score")
+
+  // Work Experience (Phase 3)
+  hasWorkExperience       Boolean  @default(false) @map("has_work_experience")
+  yearsOfExperience       Decimal? @map("years_of_experience") @db.Decimal(4, 1)
+  currentJobTitle         String?  @map("current_job_title")
+  industryExperience      String?  @map("industry_experience")
+
   createdAt               DateTime @default(now()) @map("created_at")
   updatedAt               DateTime @updatedAt @map("updated_at")
 
@@ -137,6 +163,7 @@ model Program {
   deadlines      ProgramDeadline[]
   requirements   ProgramRequirement[]
   features       ProgramFeature[]
+  savedBy        SavedProgram[]
 
   @@index([universityId])
   @@index([field])
@@ -238,3 +265,51 @@ model ProgramFeature {
   @@index([programId])
   @@map("program_features")
 }
+
+// ============================================
+// JOURNEY MANAGEMENT (PHASE 3)
+// ============================================
+
+model SavedProgram {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  programId   String   @map("program_id")
+  notes       String?  @db.Text
+  status      String   @default("interested") // interested, applied, accepted, rejected, enrolled
+  appliedAt   DateTime? @map("applied_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  program Program @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, programId])
+  @@index([userId])
+  @@index([programId])
+  @@map("saved_programs")
+}
+
+model JourneyTask {
+  id          String    @id @default(uuid())
+  userId      String    @map("user_id")
+  title       String
+  description String?   @db.Text
+  category    String    // Application, Test, Document, Financial, Visa
+  status      String    @default("pending") // pending, in_progress, completed, cancelled
+  priority    String    @default("medium") // low, medium, high
+  dueDate     DateTime? @map("due_date")
+  completedAt DateTime? @map("completed_at")
+  programId   String?   @map("program_id") // Optional link to a program
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+  @@index([dueDate])
+  @@map("journey_tasks")
+}
+
