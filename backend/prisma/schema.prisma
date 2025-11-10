@@ -1,5 +1,6 @@
 // AI Admissions Platform - Database Schema
 // Phase 1: User Authentication & Profiles
+// Phase 2: Program Discovery
 
 generator client {
   provider = "prisma-client-js"
@@ -56,4 +57,184 @@ model UserProfile {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("user_profiles")
+}
+
+// ============================================
+// PROGRAMS & UNIVERSITIES (PHASE 2)
+// ============================================
+
+model Country {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  code        String   @unique // ISO 3166-1 alpha-2 (US, UK, CA, AU)
+  code3       String   @unique // ISO 3166-1 alpha-3 (USA, GBR, CAN, AUS)
+  region      String   // North America, Europe, Asia, etc.
+  flagEmoji   String?  @map("flag_emoji")
+  currency    String   // USD, GBP, CAD, AUD
+  language    String   // English, French, German, etc.
+  isPopular   Boolean  @default(false) @map("is_popular")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  universities University[]
+
+  @@map("countries")
+}
+
+model University {
+  id              String   @id @default(uuid())
+  name            String
+  shortName       String?  @map("short_name") // MIT, Stanford, Oxford
+  countryId       String   @map("country_id")
+  city            String
+  state           String?  // For US/Canada
+  website         String?
+  logoUrl         String?  @map("logo_url")
+  ranking         Int?     // Global ranking
+  description     String?  @db.Text
+  establishedYear Int?     @map("established_year")
+  type            String   // Public, Private
+  studentCount    Int?     @map("student_count")
+  internationalStudentCount Int? @map("international_student_count")
+  acceptanceRate  Decimal? @map("acceptance_rate") @db.Decimal(5, 2)
+  isPartner       Boolean  @default(false) @map("is_partner")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  country  Country   @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  programs Program[]
+
+  @@map("universities")
+}
+
+model Program {
+  id                String   @id @default(uuid())
+  universityId      String   @map("university_id")
+  name              String
+  degree            String   // Bachelor, Master, PhD
+  field             String   // Computer Science, Business, Engineering
+  subField          String?  @map("sub_field") // AI/ML, Finance, Mechanical
+  duration          Int      // Duration in months
+  description       String?  @db.Text
+  overview          String?  @db.Text
+  curriculum        String?  @db.Text
+  admissionRequirements String? @map("admission_requirements") @db.Text
+  careerOutlook     String?  @map("career_outlook") @db.Text
+  language          String   @default("English")
+  deliveryMode      String   @default("On-campus") @map("delivery_mode") // On-campus, Online, Hybrid
+  isPopular         Boolean  @default(false) @map("is_popular")
+  isFeatured        Boolean  @default(false) @map("is_featured")
+  viewCount         Int      @default(0) @map("view_count")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  university     University        @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  costs          ProgramCost[]
+  intakes        ProgramIntake[]
+  deadlines      ProgramDeadline[]
+  requirements   ProgramRequirement[]
+  features       ProgramFeature[]
+
+  @@index([universityId])
+  @@index([field])
+  @@index([degree])
+  @@map("programs")
+}
+
+model ProgramCost {
+  id                String   @id @default(uuid())
+  programId         String   @map("program_id")
+  tuitionFee        Decimal  @map("tuition_fee") @db.Decimal(10, 2)
+  currency          String
+  applicationFee    Decimal? @map("application_fee") @db.Decimal(8, 2)
+  livingCostMin     Decimal? @map("living_cost_min") @db.Decimal(10, 2)
+  livingCostMax     Decimal? @map("living_cost_max") @db.Decimal(10, 2)
+  studentType       String   @default("International") @map("student_type") // International, Domestic
+  notes             String?  @db.Text
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  program Program @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@index([programId])
+  @@map("program_costs")
+}
+
+model ProgramIntake {
+  id          String   @id @default(uuid())
+  programId   String   @map("program_id")
+  season      String   // Fall, Spring, Summer
+  year        Int
+  month       Int      // 1-12
+  startDate   DateTime @map("start_date")
+  isOpen      Boolean  @default(true) @map("is_open")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  program   Program             @relation(fields: [programId], references: [id], onDelete: Cascade)
+  deadlines ProgramDeadline[]
+
+  @@index([programId])
+  @@index([season, year])
+  @@map("program_intakes")
+}
+
+model ProgramDeadline {
+  id          String   @id @default(uuid())
+  intakeId    String   @map("intake_id")
+  programId   String   @map("program_id")
+  type        String   // Application, Document Submission, Financial Aid
+  deadline    DateTime
+  isRolling   Boolean  @default(false) @map("is_rolling")
+  notes       String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  intake  ProgramIntake @relation(fields: [intakeId], references: [id], onDelete: Cascade)
+  program Program       @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@index([programId])
+  @@index([intakeId])
+  @@map("program_deadlines")
+}
+
+model ProgramRequirement {
+  id              String   @id @default(uuid())
+  programId       String   @map("program_id")
+  type            String   // Academic, Test Score, Language, Experience
+  name            String   // GPA, IELTS, Work Experience
+  description     String?  @db.Text
+  minimumValue    String?  @map("minimum_value") // 3.0, 6.5, 2 years
+  isRequired      Boolean  @default(true) @map("is_required")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  program Program @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@index([programId])
+  @@map("program_requirements")
+}
+
+model ProgramFeature {
+  id          String   @id @default(uuid())
+  programId   String   @map("program_id")
+  category    String   // Accreditation, Specialization, Benefit
+  name        String   // AACSB Accredited, Co-op Available, Scholarship Available
+  description String?  @db.Text
+  icon        String?  // Icon name or emoji
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  program Program @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@index([programId])
+  @@map("program_features")
 }
