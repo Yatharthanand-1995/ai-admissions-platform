@@ -50,6 +50,9 @@ export interface Program {
   duration: number;
   description: string | null;
   overview: string | null;
+  curriculum: string | null;
+  admissionRequirements: string | null;
+  careerOutlook: string | null;
   language: string;
   deliveryMode: string;
   isPopular: boolean;

@@ -8,11 +8,11 @@ import { TaskCard } from '@/components/journey/TaskCard';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Plus, Filter } from 'lucide-react';
-import { useAuthStore } from '@/store/auth';
+import { useAuthStore } from '@/store/auth-store';
 
 export default function DashboardPage() {
   const router = useRouter();
-  const { isAuthenticated, loading: authLoading } = useAuthStore();
+  const { isAuthenticated, isLoading: authLoading } = useAuthStore();
 
   const [timeline, setTimeline] = useState<Timeline | null>(null);
   const [tasks, setTasks] = useState<JourneyTask[]>([]);
@@ -29,7 +29,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     if (!authLoading && !isAuthenticated) {
-      router.push('/login');
+      router.push('/auth/login');
       return;
     }
 

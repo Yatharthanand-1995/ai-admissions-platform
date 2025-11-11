@@ -6,11 +6,11 @@ import { profileApi, UserProfile, UpdateProfileDto } from '@/lib/api/profile';
 import { ProfileWizard } from '@/components/profile/ProfileWizard';
 import { Button } from '@/components/ui/button';
 import { Edit, CheckCircle2, TrendingUp } from 'lucide-react';
-import { useAuthStore } from '@/store/auth';
+import { useAuthStore } from '@/store/auth-store';
 
 export default function ProfilePage() {
   const router = useRouter();
-  const { isAuthenticated, loading: authLoading } = useAuthStore();
+  const { isAuthenticated, isLoading: authLoading } = useAuthStore();
 
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
@@ -18,7 +18,7 @@ export default function ProfilePage() {
 
   useEffect(() => {
     if (!authLoading && !isAuthenticated) {
-      router.push('/login');
+      router.push('/auth/login');
       return;
     }
 

@@ -1,4 +1,4 @@
-import { apiClient } from './client';
+import { apiClient } from '../api-client';
 import { Program } from '@/types/program';
 
 export interface SavedProgram {

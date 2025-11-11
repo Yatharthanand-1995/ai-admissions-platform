@@ -25,21 +25,9 @@ export class ScholarshipsController {
   }
 
   /**
-   * GET /api/v1/scholarships/:id
-   * Get scholarship by ID
-   */
-  @Get(':id')
-  async findOne(@Param('id') id: string): Promise<ApiResponse> {
-    const scholarship = await this.scholarshipsService.findOne(id);
-    return {
-      success: true,
-      data: scholarship,
-    };
-  }
-
-  /**
    * POST /api/v1/scholarships/check-eligibility
    * Check user eligibility for a scholarship
+   * NOTE: This must come before :id to avoid route collision
    */
   @Post('check-eligibility')
   @UseGuards(JwtAuthGuard)
@@ -54,6 +42,7 @@ export class ScholarshipsController {
   /**
    * GET /api/v1/scholarships/program/:programId
    * Get scholarships for a specific program
+   * NOTE: This must come before :id to avoid route collision
    */
   @Get('program/:programId')
   async findByProgram(@Param('programId') programId: string): Promise<ApiResponse> {
@@ -67,6 +56,7 @@ export class ScholarshipsController {
   /**
    * POST /api/v1/scholarships/me/saved
    * Save a scholarship for current user
+   * NOTE: This must come before :id to avoid route collision
    */
   @Post('me/saved')
   @UseGuards(JwtAuthGuard)
@@ -82,6 +72,7 @@ export class ScholarshipsController {
   /**
    * GET /api/v1/scholarships/me/saved
    * Get current user's saved scholarships
+   * NOTE: This must come before :id to avoid route collision
    */
   @Get('me/saved')
   @UseGuards(JwtAuthGuard)
@@ -96,6 +87,7 @@ export class ScholarshipsController {
   /**
    * PATCH /api/v1/scholarships/me/saved/:scholarshipId
    * Update saved scholarship
+   * NOTE: This must come before :id to avoid route collision
    */
   @Patch('me/saved/:scholarshipId')
   @UseGuards(JwtAuthGuard)
@@ -115,6 +107,7 @@ export class ScholarshipsController {
   /**
    * DELETE /api/v1/scholarships/me/saved/:scholarshipId
    * Remove saved scholarship
+   * NOTE: This must come before :id to avoid route collision
    */
   @Delete('me/saved/:scholarshipId')
   @UseGuards(JwtAuthGuard)
@@ -123,6 +116,20 @@ export class ScholarshipsController {
     return {
       success: true,
       message: 'Scholarship removed from saved list',
+    };
+  }
+
+  /**
+   * GET /api/v1/scholarships/:id
+   * Get scholarship by ID
+   * NOTE: This must come LAST to avoid catching specific routes above
+   */
+  @Get(':id')
+  async findOne(@Param('id') id: string): Promise<ApiResponse> {
+    const scholarship = await this.scholarshipsService.findOne(id);
+    return {
+      success: true,
+      data: scholarship,
     };
   }
 }

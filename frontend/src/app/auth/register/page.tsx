@@ -58,18 +58,33 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4">
-      <div className="w-full max-w-md space-y-8">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-primary/5 px-4 py-12">
+      <div className="w-full max-w-lg space-y-6">
         {/* Header */}
-        <div className="text-center">
-          <h1 className="text-3xl font-bold text-foreground">Create Account</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
+        <div className="text-center space-y-2">
+          <div className="inline-block p-3 rounded-full bg-primary/10 mb-4">
+            <svg
+              className="w-8 h-8 text-primary"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"
+              />
+            </svg>
+          </div>
+          <h1 className="text-4xl font-bold text-foreground tracking-tight">Create Account</h1>
+          <p className="text-base text-muted-foreground max-w-sm mx-auto">
             Start your study abroad journey today
           </p>
         </div>
 
         {/* Register Form */}
-        <div className="bg-card border border-border rounded-lg shadow-sm p-8">
+        <div className="bg-card border border-border rounded-xl shadow-lg p-8 backdrop-blur-sm">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             {/* Error Message */}
             {error && (

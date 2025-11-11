@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { ProgramCard } from '@/components/programs/ProgramCard';
 import { ProgramFilters } from '@/components/programs/ProgramFilters';
@@ -9,7 +9,7 @@ import { Program } from '@/types/program';
 import { Loader2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-export default function ProgramsPage() {
+function ProgramsContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -206,5 +206,22 @@ export default function ProgramsPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function ProgramsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-background flex items-center justify-center">
+          <div className="text-center">
+            <div className="inline-block w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4" />
+            <p className="text-muted-foreground">Loading programs...</p>
+          </div>
+        </div>
+      }
+    >
+      <ProgramsContent />
+    </Suspense>
   );
 }

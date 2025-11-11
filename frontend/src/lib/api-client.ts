@@ -33,10 +33,13 @@ const processQueue = (error: Error | null = null) => {
 // Request interceptor to add auth token
 apiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    const token = localStorage.getItem("accessToken");
+    // Check if we're in the browser environment (not SSR)
+    if (typeof window !== "undefined") {
+      const token = localStorage.getItem("accessToken");
 
-    if (token && config.headers) {
-      config.headers.Authorization = `Bearer ${token}`;
+      if (token && config.headers) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
     }
 
     return config;
@@ -46,7 +49,7 @@ apiClient.interceptors.request.use(
   }
 );
 
-// Response interceptor to handle token refresh
+// Response interceptor to handle token refresh and errors
 apiClient.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
@@ -54,8 +57,23 @@ apiClient.interceptors.response.use(
       _retry?: boolean;
     };
 
+    // Handle 404 errors with user-friendly messages
+    if (error.response?.status === 404) {
+      const customError = new Error(
+        error.response?.data
+          ? (error.response.data as any).message || "The requested resource was not found"
+          : "The requested resource was not found"
+      );
+      return Promise.reject(customError);
+    }
+
     // If error is 401 and we haven't retried yet
     if (error.response?.status === 401 && !originalRequest._retry) {
+      // Only handle token refresh in browser environment
+      if (typeof window === "undefined") {
+        return Promise.reject(error);
+      }
+
       if (isRefreshing) {
         // If already refreshing, queue this request
         return new Promise((resolve, reject) => {
@@ -76,11 +94,9 @@ apiClient.interceptors.response.use(
 
       if (!refreshToken) {
         // No refresh token, redirect to login
-        if (typeof window !== "undefined") {
-          localStorage.removeItem("accessToken");
-          localStorage.removeItem("refreshToken");
-          window.location.href = "/auth/login";
-        }
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("refreshToken");
+        window.location.href = "/auth/login";
         return Promise.reject(error);
       }
 
@@ -114,14 +130,34 @@ apiClient.interceptors.response.use(
         isRefreshing = false;
 
         // Refresh failed, clear tokens and redirect to login
-        if (typeof window !== "undefined") {
-          localStorage.removeItem("accessToken");
-          localStorage.removeItem("refreshToken");
-          window.location.href = "/auth/login";
-        }
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("refreshToken");
+        window.location.href = "/auth/login";
 
         return Promise.reject(refreshError);
       }
+    }
+
+    // Handle other error codes with user-friendly messages
+    if (error.response?.status === 400) {
+      const customError = new Error(
+        (error.response.data as any)?.message || "Bad request. Please check your input."
+      );
+      return Promise.reject(customError);
+    }
+
+    if (error.response?.status === 403) {
+      const customError = new Error(
+        "You don't have permission to access this resource."
+      );
+      return Promise.reject(customError);
+    }
+
+    if (error.response?.status === 500) {
+      const customError = new Error(
+        "Server error. Please try again later."
+      );
+      return Promise.reject(customError);
     }
 
     return Promise.reject(error);
@@ -156,9 +192,9 @@ export const authApi = {
     ),
 
   logout: () => {
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("refreshToken");
     if (typeof window !== "undefined") {
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("refreshToken");
       window.location.href = "/auth/login";
     }
   },
