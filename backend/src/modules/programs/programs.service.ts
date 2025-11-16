@@ -220,4 +220,40 @@ export class ProgramsService {
       },
     });
   }
+
+  async comparePrograms(programIds: string[]) {
+    const programs = await this.prisma.program.findMany({
+      where: {
+        id: {
+          in: programIds,
+        },
+      },
+      include: {
+        university: {
+          include: {
+            country: true,
+          },
+        },
+        costs: true,
+        requirements: true,
+        intakes: {
+          where: {
+            isOpen: true,
+          },
+          orderBy: {
+            startDate: 'asc',
+          },
+          take: 3,
+        },
+        features: true,
+      },
+    });
+
+    // Return programs in the same order as requested IDs
+    const orderedPrograms = programIds
+      .map(id => programs.find(p => p.id === id))
+      .filter(p => p !== undefined);
+
+    return orderedPrograms;
+  }
 }

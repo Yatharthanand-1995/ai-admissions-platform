@@ -47,3 +47,8 @@ export async function getUniversity(id: string) {
   const response = await apiClient.get(`/universities/${id}`);
   return response.data.data;
 }
+
+export async function comparePrograms(programIds: string[]): Promise<Program[]> {
+  const response = await apiClient.post('/programs/compare', { programIds });
+  return response.data.data;
+}

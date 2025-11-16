@@ -1,12 +1,16 @@
 import {
   Controller,
   Get,
+  Post,
+  Body,
   Param,
   Query,
   NotFoundException,
+  BadRequestException,
 } from '@nestjs/common';
 import { ProgramsService } from './programs.service';
 import { QueryProgramsDto } from './dto/query-programs.dto';
+import { CompareProgramsDto } from './dto/compare-programs.dto';
 
 @Controller('programs')
 export class ProgramsController {
@@ -33,6 +37,26 @@ export class ProgramsController {
     return {
       success: true,
       data: program,
+    };
+  }
+
+  @Post('compare')
+  async comparePrograms(@Body() compareProgramsDto: CompareProgramsDto) {
+    const programs = await this.programsService.comparePrograms(
+      compareProgramsDto.programIds,
+    );
+
+    if (programs.length === 0) {
+      throw new BadRequestException('No valid programs found for comparison');
+    }
+
+    if (programs.length < 2) {
+      throw new BadRequestException('At least 2 valid programs are required for comparison');
+    }
+
+    return {
+      success: true,
+      data: programs,
     };
   }
 }

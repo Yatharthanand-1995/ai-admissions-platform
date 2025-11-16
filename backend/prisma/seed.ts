@@ -1,6 +1,7 @@
 import { PrismaClient } from '@prisma/client';
 import { seedPrograms } from './seed-programs';
 import { seedScholarships } from './seed-scholarships';
+import { seedMajorScholarships } from './seed-major-scholarships';
 
 const prisma = new PrismaClient();
 
@@ -152,6 +153,18 @@ async function main() {
         flagEmoji: '🇳🇿',
         currency: 'NZD',
         language: 'English',
+        isPopular: false,
+      },
+    }),
+    prisma.country.create({
+      data: {
+        name: 'Sweden',
+        code: 'SE',
+        code3: 'SWE',
+        region: 'Europe',
+        flagEmoji: '🇸🇪',
+        currency: 'SEK',
+        language: 'Swedish',
         isPopular: false,
       },
     }),
@@ -566,6 +579,11 @@ async function main() {
   // SEED SCHOLARSHIPS (PHASE 4)
   // ============================================
   await seedScholarships();
+
+  // ============================================
+  // SEED MAJOR INTERNATIONAL SCHOLARSHIPS
+  // ============================================
+  await seedMajorScholarships();
 
   console.log('✅ Seed completed!');
 }

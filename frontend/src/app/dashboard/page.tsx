@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Plus, Filter } from 'lucide-react';
 import { useAuthStore } from '@/store/auth-store';
+import { Navbar } from '@/components/layout/Navbar';
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -17,6 +18,7 @@ export default function DashboardPage() {
   const [timeline, setTimeline] = useState<Timeline | null>(null);
   const [tasks, setTasks] = useState<JourneyTask[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [taskFilter, setTaskFilter] = useState<'all' | 'pending' | 'completed'>('all');
   const [showNewTaskForm, setShowNewTaskForm] = useState(false);
   const [newTask, setNewTask] = useState({
@@ -40,6 +42,7 @@ export default function DashboardPage() {
 
   const loadData = async () => {
     setLoading(true);
+    setError(null);
     try {
       const [timelineData, tasksData] = await Promise.all([
         journeyApi.getTimeline(),
@@ -47,8 +50,10 @@ export default function DashboardPage() {
       ]);
       setTimeline(timelineData);
       setTasks(tasksData);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Failed to load dashboard:', error);
+      const errorMessage = error?.response?.data?.message || error?.message || 'Failed to load dashboard data';
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -111,8 +116,26 @@ export default function DashboardPage() {
     );
   }
 
+  if (error) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center max-w-md px-4">
+          <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-6 mb-4">
+            <h2 className="text-lg font-semibold text-destructive mb-2">Failed to Load Dashboard</h2>
+            <p className="text-sm text-muted-foreground mb-4">{error}</p>
+            <Button onClick={loadData}>
+              Try Again
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background">
+      <Navbar />
+
       {/* Header */}
       <div className="bg-card border-b border-border">
         <div className="container mx-auto px-4 py-8">

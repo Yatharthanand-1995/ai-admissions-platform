@@ -45,6 +45,10 @@ export const useAuthStore = create<AuthStore>()(
           localStorage.setItem("accessToken", accessToken);
           localStorage.setItem("refreshToken", refreshToken);
 
+          // Store token in cookies for middleware
+          document.cookie = `accessToken=${accessToken}; path=/; max-age=${15 * 60}`; // 15 minutes
+          document.cookie = `refreshToken=${refreshToken}; path=/; max-age=${7 * 24 * 60 * 60}`; // 7 days
+
           set({
             user,
             accessToken,
@@ -76,6 +80,10 @@ export const useAuthStore = create<AuthStore>()(
           localStorage.setItem("accessToken", accessToken);
           localStorage.setItem("refreshToken", refreshToken);
 
+          // Store token in cookies for middleware
+          document.cookie = `accessToken=${accessToken}; path=/; max-age=${15 * 60}`; // 15 minutes
+          document.cookie = `refreshToken=${refreshToken}; path=/; max-age=${7 * 24 * 60 * 60}`; // 7 days
+
           set({
             user,
             accessToken,
@@ -101,6 +109,10 @@ export const useAuthStore = create<AuthStore>()(
         // Clear tokens from localStorage
         localStorage.removeItem("accessToken");
         localStorage.removeItem("refreshToken");
+
+        // Clear cookies
+        document.cookie = "accessToken=; path=/; max-age=0";
+        document.cookie = "refreshToken=; path=/; max-age=0";
 
         // Reset state
         set({
@@ -158,6 +170,10 @@ export const useAuthStore = create<AuthStore>()(
       setTokens: (accessToken: string, refreshToken: string) => {
         localStorage.setItem("accessToken", accessToken);
         localStorage.setItem("refreshToken", refreshToken);
+
+        // Store token in cookies for middleware
+        document.cookie = `accessToken=${accessToken}; path=/; max-age=${15 * 60}`; // 15 minutes
+        document.cookie = `refreshToken=${refreshToken}; path=/; max-age=${7 * 24 * 60 * 60}`; // 7 days
 
         set({
           accessToken,

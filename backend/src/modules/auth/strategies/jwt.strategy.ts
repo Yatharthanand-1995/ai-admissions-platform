@@ -24,6 +24,7 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
       throw new UnauthorizedException('User not found or inactive');
     }
 
-    return user;
+    // Return object with sub property for controllers to access via req.user.sub
+    return { sub: user.id, email: user.email };
   }
 }

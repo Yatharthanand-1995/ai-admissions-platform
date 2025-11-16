@@ -6,6 +6,7 @@ import { ScholarshipCard } from '@/components/scholarships/ScholarshipCard';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Search, Filter, X } from 'lucide-react';
+import { Navbar } from '@/components/layout/Navbar';
 
 export default function ScholarshipsPage() {
   const [scholarships, setScholarships] = useState<Scholarship[]>([]);
@@ -99,6 +100,8 @@ export default function ScholarshipsPage() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Navbar />
+
       {/* Header */}
       <div className="bg-card border-b border-border">
         <div className="container mx-auto px-4 py-8">

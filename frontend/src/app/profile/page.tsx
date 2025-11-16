@@ -7,6 +7,7 @@ import { ProfileWizard } from '@/components/profile/ProfileWizard';
 import { Button } from '@/components/ui/button';
 import { Edit, CheckCircle2, TrendingUp } from 'lucide-react';
 import { useAuthStore } from '@/store/auth-store';
+import { Navbar } from '@/components/layout/Navbar';
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -67,7 +68,9 @@ export default function ProfilePage() {
 
   if (editMode) {
     return (
-      <div className="min-h-screen bg-background py-8">
+      <div className="min-h-screen bg-background">
+        <Navbar />
+        <div className="py-8">
         <div className="container mx-auto px-4">
           <ProfileWizard
             initialData={profile || {}}
@@ -75,12 +78,15 @@ export default function ProfilePage() {
             onCancel={() => setEditMode(false)}
           />
         </div>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-background">
+      <Navbar />
+
       {/* Header */}
       <div className="bg-card border-b border-border">
         <div className="container mx-auto px-4 py-8">
