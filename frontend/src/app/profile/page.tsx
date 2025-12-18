@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { profileApi, UserProfile, UpdateProfileDto } from '@/lib/api/profile';
 import { ProfileWizard } from '@/components/profile/ProfileWizard';
+import EducationList from '@/components/profile/EducationList';
 import { Button } from '@/components/ui/button';
 import { Edit, CheckCircle2, TrendingUp } from 'lucide-react';
 import { useAuthStore } from '@/store/auth-store';
@@ -67,13 +68,47 @@ export default function ProfilePage() {
   }
 
   if (editMode) {
+    // Extract only the fields that can be updated (exclude read-only fields)
+    const editableData = profile ? {
+      firstName: profile.firstName,
+      lastName: profile.lastName,
+      dateOfBirth: profile.dateOfBirth,
+      nationality: profile.nationality,
+      currentCountry: profile.currentCountry,
+      currentCity: profile.currentCity,
+      preferredStudyCountries: profile.preferredStudyCountries,
+      preferredStudyLevel: profile.preferredStudyLevel,
+      preferredFields: profile.preferredFields,
+      budgetMin: profile.budgetMin,
+      budgetMax: profile.budgetMax,
+      budgetCurrency: profile.budgetCurrency,
+      targetIntake: profile.targetIntake,
+      highestEducation: profile.highestEducation,
+      institutionName: profile.institutionName,
+      graduationYear: profile.graduationYear,
+      gpa: profile.gpa,
+      gpaScale: profile.gpaScale,
+      fieldOfStudy: profile.fieldOfStudy,
+      ieltsScore: profile.ieltsScore,
+      toeflScore: profile.toeflScore,
+      duolingoScore: profile.duolingoScore,
+      greScore: profile.greScore,
+      gmatScore: profile.gmatScore,
+      satScore: profile.satScore,
+      actScore: profile.actScore,
+      hasWorkExperience: profile.hasWorkExperience,
+      yearsOfExperience: profile.yearsOfExperience,
+      currentJobTitle: profile.currentJobTitle,
+      industryExperience: profile.industryExperience,
+    } : {};
+
     return (
       <div className="min-h-screen bg-background">
         <Navbar />
         <div className="py-8">
         <div className="container mx-auto px-4">
           <ProfileWizard
-            initialData={profile || {}}
+            initialData={editableData}
             onComplete={handleSaveProfile}
             onCancel={() => setEditMode(false)}
           />
@@ -249,6 +284,11 @@ export default function ProfilePage() {
               </div>
             </dl>
           </div>
+        </div>
+
+        {/* Education History Section */}
+        <div className="mt-8">
+          <EducationList />
         </div>
       </div>
     </div>

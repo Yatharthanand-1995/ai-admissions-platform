@@ -213,7 +213,10 @@ export function ProfileWizard({ initialData = {}, onComplete, onCancel }: Profil
                 min="0"
                 max="10"
                 value={formData.gpa || ''}
-                onChange={(e) => updateField('gpa', parseFloat(e.target.value))}
+                onChange={(e) => {
+                  const value = e.target.value ? parseFloat(e.target.value) : undefined;
+                  updateField('gpa', isNaN(value as number) ? undefined : value);
+                }}
                 placeholder="3.5"
               />
             </div>
@@ -225,7 +228,10 @@ export function ProfileWizard({ initialData = {}, onComplete, onCancel }: Profil
               <select
                 className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground"
                 value={formData.gpaScale || ''}
-                onChange={(e) => updateField('gpaScale', parseFloat(e.target.value))}
+                onChange={(e) => {
+                  const value = e.target.value ? parseFloat(e.target.value) : undefined;
+                  updateField('gpaScale', isNaN(value as number) ? undefined : value);
+                }}
               >
                 <option value="">Select...</option>
                 <option value="4.0">4.0</option>

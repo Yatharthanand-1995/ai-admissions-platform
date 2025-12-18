@@ -104,6 +104,16 @@ export interface EligibilityResult {
   score: number; // 0-100
 }
 
+export interface MatchedScholarship {
+  scholarship: Scholarship;
+  matchScore: number; // 0-100
+  eligibilityScore: number; // 0-100
+  eligible: boolean;
+  matchReasons: string[];
+  missingCriteria: string[];
+  lastCalculated?: string;
+}
+
 export const scholarshipsApi = {
   /**
    * Get all scholarships with filters
@@ -175,5 +185,23 @@ export const scholarshipsApi = {
    */
   async removeSavedScholarship(scholarshipId: string): Promise<void> {
     await apiClient.delete(`/scholarships/me/saved/${scholarshipId}`);
+  },
+
+  /**
+   * Get matched scholarships for current user
+   */
+  async getMatchedScholarships(limit?: number): Promise<MatchedScholarship[]> {
+    const response = await apiClient.get('/scholarships/me/matched', {
+      params: { limit },
+    });
+    return response.data.data;
+  },
+
+  /**
+   * Refresh matched scholarships
+   */
+  async refreshMatchedScholarships(): Promise<MatchedScholarship[]> {
+    const response = await apiClient.post('/scholarships/me/matched/refresh');
+    return response.data.data;
   },
 };

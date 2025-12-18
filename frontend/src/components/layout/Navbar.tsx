@@ -10,7 +10,10 @@ import {
   Award,
   User,
   LogOut,
-  GraduationCap
+  GraduationCap,
+  Sparkles,
+  Target,
+  FileText
 } from 'lucide-react';
 
 export function Navbar() {
@@ -26,7 +29,10 @@ export function Navbar() {
   const navItems = [
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/programs', label: 'Programs', icon: Search },
+    { href: '/recommendations', label: 'Recommendations', icon: Target },
     { href: '/scholarships', label: 'Scholarships', icon: Award },
+    { href: '/scholarships/matched', label: 'My Matches', icon: Sparkles },
+    { href: '/documents', label: 'Documents', icon: FileText },
     { href: '/profile', label: 'Profile', icon: User },
   ];
 
