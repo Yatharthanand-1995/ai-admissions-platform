@@ -1,5 +1,6 @@
 import { Controller, Get, Post, Patch, Delete, Body, Param, Query, UseGuards, Request } from '@nestjs/common';
 import { ScholarshipsService } from './scholarships.service';
+import { MatchingService } from './matching.service';
 import { ScholarshipQueryDto } from './dto/scholarship-query.dto';
 import { CheckEligibilityDto } from './dto/check-eligibility.dto';
 import { SaveScholarshipDto, UpdateSavedScholarshipDto } from './dto/save-scholarship.dto';
@@ -8,7 +9,10 @@ import { ApiResponse } from '../../common/types/api-response.type';
 
 @Controller('scholarships')
 export class ScholarshipsController {
-  constructor(private readonly scholarshipsService: ScholarshipsService) {}
+  constructor(
+    private readonly scholarshipsService: ScholarshipsService,
+    private readonly matchingService: MatchingService,
+  ) {}
 
   /**
    * GET /api/v1/scholarships
@@ -51,6 +55,66 @@ export class ScholarshipsController {
       success: true,
       data: scholarships,
     };
+  }
+
+  /**
+   * GET /api/v1/scholarships/me/matched
+   * Get matched scholarships for current user
+   * NOTE: This must come before :id to avoid route collision
+   */
+  @Get('me/matched')
+  @UseGuards(JwtAuthGuard)
+  async getMatchedScholarships(@Request() req, @Query('limit') limit?: string): Promise<ApiResponse> {
+    try {
+      // Try to get stored matches first
+      let matches: any[] = await this.matchingService.getMatchedScholarships(
+        req.user.sub,
+        limit ? parseInt(limit) : 20,
+      );
+
+      // If no matches found, generate them
+      if (matches.length === 0) {
+        matches = await this.matchingService.generateMatchedScholarships(req.user.sub);
+      }
+
+      const response: ApiResponse = {
+        success: true,
+        data: matches as any,
+        meta: {
+          total: matches.length,
+        },
+      };
+
+      return response;
+    } catch (error) {
+      return {
+        success: false,
+        message: error.message || 'Failed to get matched scholarships',
+      };
+    }
+  }
+
+  /**
+   * POST /api/v1/scholarships/me/matched/refresh
+   * Refresh matched scholarships for current user
+   * NOTE: This must come before :id to avoid route collision
+   */
+  @Post('me/matched/refresh')
+  @UseGuards(JwtAuthGuard)
+  async refreshMatchedScholarships(@Request() req): Promise<ApiResponse> {
+    try {
+      const matches = await this.matchingService.refreshMatches(req.user.sub);
+      return {
+        success: true,
+        data: matches,
+        message: 'Matched scholarships refreshed successfully',
+      };
+    } catch (error) {
+      return {
+        success: false,
+        message: error.message || 'Failed to refresh matched scholarships',
+      };
+    }
   }
 
   /**

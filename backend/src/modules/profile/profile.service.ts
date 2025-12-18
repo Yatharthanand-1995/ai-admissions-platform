@@ -117,6 +117,11 @@ export class ProfileService {
       ...dto,
     };
 
+    // Convert dateOfBirth string to Date object if provided
+    if (dto.dateOfBirth) {
+      updateData.dateOfBirth = new Date(dto.dateOfBirth);
+    }
+
     // Calculate new completion score
     const mergedProfile = { ...profile, ...dto };
     const completionScore = this.calculateCompletionScore(mergedProfile);

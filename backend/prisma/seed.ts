@@ -2,6 +2,9 @@ import { PrismaClient } from '@prisma/client';
 import { seedPrograms } from './seed-programs';
 import { seedScholarships } from './seed-scholarships';
 import { seedMajorScholarships } from './seed-major-scholarships';
+import { seedComprehensiveUniversities } from './seeds/comprehensive-universities.seed';
+import { seedComprehensivePrograms } from './seeds/comprehensive-programs.seed';
+import { seedComprehensiveScholarships } from './seeds/comprehensive-scholarships.seed';
 
 const prisma = new PrismaClient();
 
@@ -165,6 +168,30 @@ async function main() {
         flagEmoji: '🇸🇪',
         currency: 'SEK',
         language: 'Swedish',
+        isPopular: false,
+      },
+    }),
+    prisma.country.create({
+      data: {
+        name: 'Switzerland',
+        code: 'CH',
+        code3: 'CHE',
+        region: 'Europe',
+        flagEmoji: '🇨🇭',
+        currency: 'CHF',
+        language: 'German',
+        isPopular: false,
+      },
+    }),
+    prisma.country.create({
+      data: {
+        name: 'Japan',
+        code: 'JP',
+        code3: 'JPN',
+        region: 'Asia',
+        flagEmoji: '🇯🇵',
+        currency: 'JPY',
+        language: 'Japanese',
         isPopular: false,
       },
     }),
@@ -576,14 +603,29 @@ async function main() {
   await seedPrograms();
 
   // ============================================
+  // SEED COMPREHENSIVE UNIVERSITIES (100+ universities)
+  // ============================================
+  await seedComprehensiveUniversities();
+
+  // ============================================
+  // SEED COMPREHENSIVE PROGRAMS (500+ programs)
+  // ============================================
+  await seedComprehensivePrograms();
+
+  // ============================================
   // SEED SCHOLARSHIPS (PHASE 4)
   // ============================================
   await seedScholarships();
 
   // ============================================
-  // SEED MAJOR INTERNATIONAL SCHOLARSHIPS
+  // SEED MAJOR INTERNATIONAL SCHOLARSHIPS (10 major)
   // ============================================
   await seedMajorScholarships();
+
+  // ============================================
+  // SEED COMPREHENSIVE SCHOLARSHIPS (50+ major)
+  // ============================================
+  await seedComprehensiveScholarships();
 
   console.log('✅ Seed completed!');
 }

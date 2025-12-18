@@ -16,9 +16,9 @@ import { JwtStrategy } from './strategies/jwt.strategy';
       global: true,
       imports: [ConfigModule],
       useFactory: async (configService: ConfigService) => ({
-        secret: configService.get<string>('JWT_SECRET'),
+        secret: configService.get<string>('JWT_SECRET') || 'default-jwt-secret-change-in-production-min-32-chars',
         signOptions: {
-          expiresIn: configService.get<string>('JWT_EXPIRES_IN') || '15m',
+          expiresIn: '15m',
         },
       }),
       inject: [ConfigService],

@@ -108,9 +108,8 @@ export class AuthService {
     const payload = { sub: userId, email, type: 'refresh' };
 
     return this.jwtService.sign(payload, {
-      secret: this.configService.get<string>('JWT_REFRESH_SECRET'),
-      expiresIn:
-        this.configService.get<string>('JWT_REFRESH_EXPIRES_IN') || '7d',
+      secret: this.configService.get<string>('JWT_REFRESH_SECRET') || 'default-refresh-secret-change-in-production',
+      expiresIn: '7d',
     });
   }
 

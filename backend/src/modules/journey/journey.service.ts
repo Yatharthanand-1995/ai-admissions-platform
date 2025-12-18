@@ -265,7 +265,12 @@ export class JourneyService {
       .slice(0, 10);
 
     // Generate suggested tasks based on profile completeness
-    const suggestedTasks = [];
+    const suggestedTasks: Array<{
+      title: string;
+      description: string;
+      category: string;
+      priority: string;
+    }> = [];
     if (!profile) {
       suggestedTasks.push({
         title: 'Complete your profile',
