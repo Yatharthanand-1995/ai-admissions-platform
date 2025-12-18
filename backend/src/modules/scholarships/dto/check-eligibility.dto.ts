@@ -10,6 +10,10 @@ export class CheckEligibilityDto {
 
   @IsOptional()
   @IsNumber()
+  gpaScale?: number;
+
+  @IsOptional()
+  @IsNumber()
   greScore?: number;
 
   @IsOptional()

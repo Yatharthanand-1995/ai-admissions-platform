@@ -164,7 +164,12 @@ export class ScholarshipsService {
       if (criteriaType === 'gpa') {
         userValue = dto.gpa;
         if (userValue !== undefined && criteriaValue) {
-          met = this.compareValues(userValue, parseFloat(criteriaValue), operator);
+          // Normalize GPA to 4.0 scale for comparison
+          const gpaScale = dto.gpaScale || 4.0;
+          const normalizedGpa = (userValue / gpaScale) * 4.0;
+          met = this.compareValues(normalizedGpa, parseFloat(criteriaValue), operator);
+          // Store normalized GPA for display
+          userValue = `${userValue}/${gpaScale} (${normalizedGpa.toFixed(2)}/4.0)`;
         }
       } else if (criteriaType === 'test_score') {
         // Match test score based on criteria name
@@ -192,8 +197,8 @@ export class ScholarshipsService {
           // Handle field matching (IN operator for multiple fields)
           if (operator === 'IN') {
             const allowedFields = criteriaValue.split(',').map((f) => f.trim());
-            const userFields = dto.fields || [dto.field];
-            met = userFields.some((uf) => allowedFields.includes(uf));
+            const userFields = dto.fields || (dto.field ? [dto.field] : []);
+            met = userFields.some((uf) => uf && allowedFields.includes(uf));
           } else {
             met = this.compareValues(userValue, criteriaValue, operator);
           }
