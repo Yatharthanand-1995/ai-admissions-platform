@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Edit, CheckCircle2, TrendingUp } from 'lucide-react';
 import { useAuthStore } from '@/store/auth-store';
 import { Navbar } from '@/components/layout/Navbar';
+import { ProfileCompletenessCard } from '@/components/profile/ProfileCompletenessCard';
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -144,26 +145,11 @@ export default function ProfilePage() {
 
       <div className="container mx-auto px-4 py-8">
         {/* Profile Completion */}
-        <div className="bg-card border border-border rounded-lg p-6 mb-6">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <TrendingUp className="w-6 h-6 text-primary" />
-              <div>
-                <h2 className="text-lg font-semibold text-foreground">Profile Completion</h2>
-                <p className="text-sm text-muted-foreground">
-                  Complete your profile to get better program recommendations
-                </p>
-              </div>
-            </div>
-            <span className="text-2xl font-bold text-primary">{profile?.profileCompletionScore}%</span>
+        {profile && (
+          <div className="mb-6">
+            <ProfileCompletenessCard profile={profile} onProfileUpdate={loadProfile} />
           </div>
-          <div className="w-full bg-muted rounded-full h-3">
-            <div
-              className="bg-primary h-3 rounded-full transition-all duration-300"
-              style={{ width: `${profile?.profileCompletionScore}%` }}
-            />
-          </div>
-        </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Basic Information */}

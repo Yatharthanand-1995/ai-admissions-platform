@@ -234,7 +234,7 @@ export default function RecommendationCard({ recommendation, onSave }: Recommend
                 'Financial Documents',
               ]}
               programName={program.name}
-              deadline={program.intakes?.[0]?.deadlines?.[0]?.deadline}
+              deadline={program.intakes?.[0]?.startDate}
             />
           </div>
         )}

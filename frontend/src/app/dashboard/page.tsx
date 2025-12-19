@@ -10,6 +10,8 @@ import { Input } from '@/components/ui/input';
 import { Plus, Filter } from 'lucide-react';
 import { useAuthStore } from '@/store/auth-store';
 import { Navbar } from '@/components/layout/Navbar';
+import { ProfileCompletenessCard } from '@/components/profile/ProfileCompletenessCard';
+import { profileApi } from '@/lib/api/profile';
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -17,6 +19,7 @@ export default function DashboardPage() {
 
   const [timeline, setTimeline] = useState<Timeline | null>(null);
   const [tasks, setTasks] = useState<JourneyTask[]>([]);
+  const [profile, setProfile] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [taskFilter, setTaskFilter] = useState<'all' | 'pending' | 'completed'>('all');
@@ -44,12 +47,14 @@ export default function DashboardPage() {
     setLoading(true);
     setError(null);
     try {
-      const [timelineData, tasksData] = await Promise.all([
+      const [timelineData, tasksData, profileData] = await Promise.all([
         journeyApi.getTimeline(),
         journeyApi.getTasks(),
+        profileApi.getProfile().catch(() => null),
       ]);
       setTimeline(timelineData);
       setTasks(tasksData);
+      setProfile(profileData);
     } catch (error: any) {
       console.error('Failed to load dashboard:', error);
       const errorMessage = error?.response?.data?.message || error?.message || 'Failed to load dashboard data';
@@ -153,8 +158,11 @@ export default function DashboardPage() {
             {timeline && <TimelineView timeline={timeline} />}
           </div>
 
-          {/* Sidebar - Tasks */}
+          {/* Sidebar - Profile & Tasks */}
           <div className="space-y-6">
+            {/* Profile Completeness */}
+            {profile && <ProfileCompletenessCard profile={profile} onProfileUpdate={loadData} />}
+
             <div className="bg-card border border-border rounded-lg p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-semibold text-foreground">My Tasks</h2>

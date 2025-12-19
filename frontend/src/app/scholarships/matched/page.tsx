@@ -8,6 +8,7 @@ import { RefreshCw, TrendingUp, CheckCircle2, AlertCircle, Sparkles } from 'luci
 import { Navbar } from '@/components/layout/Navbar';
 import { useAuthStore } from '@/store/auth-store';
 import Link from 'next/link';
+import { NoScholarshipsFound } from '@/components/ui/EmptyState';
 
 export default function MatchedScholarshipsPage() {
   const router = useRouter();
@@ -192,21 +193,7 @@ export default function MatchedScholarshipsPage() {
 
       <div className="container mx-auto px-4 py-8">
         {matches.length === 0 ? (
-          <div className="text-center py-12 bg-card border border-border rounded-lg">
-            <Sparkles className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-foreground mb-2">No matches found yet</h3>
-            <p className="text-sm text-muted-foreground mb-4 max-w-md mx-auto">
-              Complete your profile to get personalized scholarship recommendations based on your qualifications.
-            </p>
-            <div className="flex gap-3 justify-center">
-              <Button asChild>
-                <Link href="/profile">Complete Profile</Link>
-              </Button>
-              <Button variant="outline" asChild>
-                <Link href="/scholarships">Browse All Scholarships</Link>
-              </Button>
-            </div>
-          </div>
+          <NoScholarshipsFound />
         ) : (
           <div className="grid grid-cols-1 gap-6">
             {matches.map((match) => (

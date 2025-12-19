@@ -9,6 +9,7 @@ import { Program } from '@/types/program';
 import { Loader2, ChevronLeft, ChevronRight, GitCompare, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Navbar } from '@/components/layout/Navbar';
+import { NoProgramsFound } from '@/components/ui/EmptyState';
 
 function ProgramsContent() {
   const router = useRouter();
@@ -164,14 +165,7 @@ function ProgramsContent() {
         {!loading && !error && (
           <>
             {programs.length === 0 ? (
-              <div className="text-center py-20">
-                <p className="text-muted-foreground text-lg mb-2">
-                  No programs found
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  Try adjusting your filters
-                </p>
-              </div>
+              <NoProgramsFound />
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {programs.map((program) => (

@@ -51,4 +51,9 @@ export const profileApi = {
     const response = await apiClient.post('/me/profile', data);
     return response.data.data;
   },
+
+  async fillWithSampleData(): Promise<UserProfile> {
+    const response = await apiClient.post('/me/profile/sample-data');
+    return response.data.data;
+  },
 };

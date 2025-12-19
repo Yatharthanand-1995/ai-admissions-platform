@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { comparePrograms } from '@/lib/api/programs';
 import { ComparisonTable } from '@/components/programs/ComparisonTable';
@@ -10,7 +10,7 @@ import { ArrowLeft, X } from 'lucide-react';
 import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
 
-export default function CompareProgramsPage() {
+function ComparisonContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [programs, setPrograms] = useState<Program[]>([]);
@@ -131,5 +131,22 @@ export default function CompareProgramsPage() {
         <ComparisonTable programs={programs} onRemove={handleRemoveProgram} />
       </div>
     </div>
+  );
+}
+
+export default function CompareProgramsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-background flex items-center justify-center">
+          <div className="text-center">
+            <div className="inline-block w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4" />
+            <p className="text-muted-foreground">Loading comparison...</p>
+          </div>
+        </div>
+      }
+    >
+      <ComparisonContent />
+    </Suspense>
   );
 }

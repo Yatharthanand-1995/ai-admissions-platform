@@ -1,9 +1,11 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import { profileApi } from '@/lib/api/profile';
 
 interface ProfileCompletenessCardProps {
   profile: any; // Replace with proper type
+  onProfileUpdate?: () => void; // Callback to reload profile
 }
 
 interface RequiredField {
@@ -15,7 +17,28 @@ interface RequiredField {
   helpText: string;
 }
 
-export function ProfileCompletenessCard({ profile }: ProfileCompletenessCardProps) {
+export function ProfileCompletenessCard({ profile, onProfileUpdate }: ProfileCompletenessCardProps) {
+  const [loadingSampleData, setLoadingSampleData] = useState(false);
+
+  const handleFillSampleData = async () => {
+    if (!confirm('This will fill your profile with sample data. Continue?')) return;
+
+    setLoadingSampleData(true);
+    try {
+      await profileApi.fillWithSampleData();
+      if (onProfileUpdate) {
+        onProfileUpdate();
+      } else {
+        window.location.reload();
+      }
+    } catch (error) {
+      console.error('Failed to fill sample data:', error);
+      alert('Failed to fill sample data. Please try again.');
+    } finally {
+      setLoadingSampleData(false);
+    }
+  };
+
   const requiredFields: RequiredField[] = useMemo(() => [
     // Critical fields for matching
     {
@@ -258,14 +281,23 @@ export function ProfileCompletenessCard({ profile }: ProfileCompletenessCardProp
           <p className="text-sm text-gray-600 mb-3">
             💡 <strong>Tip:</strong> Complete your profile to get more accurate scholarship and program matches!
           </p>
-          <button
-            onClick={() => {
-              window.location.href = '/profile';
-            }}
-            className="w-full px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm font-medium"
-          >
-            Complete Profile
-          </button>
+          <div className="space-y-2">
+            <button
+              onClick={() => {
+                window.location.href = '/profile';
+              }}
+              className="w-full px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors text-sm font-medium"
+            >
+              Complete Profile
+            </button>
+            <button
+              onClick={handleFillSampleData}
+              disabled={loadingSampleData}
+              className="w-full px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition-colors text-sm font-medium border border-gray-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {loadingSampleData ? 'Filling...' : '🎲 Fill with Sample Data (Demo)'}
+            </button>
+          </div>
         </div>
       )}
     </div>

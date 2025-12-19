@@ -3,14 +3,13 @@
 import { useAuthStore } from '@/store/auth-store';
 
 export function useAuth() {
-  const { user, token, login, logout, setUser } = useAuthStore();
+  const { user, accessToken, login, logout } = useAuthStore();
 
   return {
     user,
-    token,
-    isAuthenticated: !!user && !!token,
+    token: accessToken,
+    isAuthenticated: !!user && !!accessToken,
     login,
     logout,
-    setUser,
   };
 }
