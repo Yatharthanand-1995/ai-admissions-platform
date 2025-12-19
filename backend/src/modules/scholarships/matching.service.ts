@@ -43,6 +43,13 @@ export class MatchingService {
       throw new Error('User profile not found. Please complete your profile first.');
     }
 
+    // Check if profile has minimum required data for matching
+    const hasMinimumData = userProfile.gpa || userProfile.ieltsScore || userProfile.toeflScore;
+    if (!hasMinimumData) {
+      // Return empty results with helpful message instead of throwing
+      return [];
+    }
+
     // Get all active scholarships with upcoming deadlines
     const now = new Date();
     const scholarships = await this.prisma.scholarship.findMany({
@@ -86,8 +93,9 @@ export class MatchingService {
       const matchScore = this.calculateMatchScore(userProfile, scholarship, eligibility);
       const matchReasons = this.generateMatchReasons(userProfile, scholarship, eligibility);
 
-      // Only include scholarships with decent match (>= 40%)
-      if (matchScore >= 40) {
+      // Lower threshold for incomplete profiles to show more options
+      const threshold = hasMinimumData ? 40 : 30;
+      if (matchScore >= threshold) {
         matches.push({
           scholarship,
           matchScore,
